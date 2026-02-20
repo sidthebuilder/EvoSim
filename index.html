@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Evolution Simulator — Production</title>
+	<link rel="stylesheet" href="styles/dashboard.css">
+
+	<!-- Libraries -->
+	<script src="lib/tf.js"></script>
+	<script src="lib/p5.js"></script>
+	<script src="lib/matter.js"></script>
+
+	<!-- Neural Evolution -->
+	<script src="NeuroEvolution/nn.js"></script>
+	<script src="NeuroEvolution/ga.js"></script>
+
+	<!-- Creature Models -->
+	<script src="Models/Person.js"></script>
+	<script src="Models/Predator.js"></script>
+	<script src="Models/Spider.js"></script>
+	<script src="Models/Food.js"></script>
+
+	<!-- Environments -->
+	<script src="Environments/simple-boundary.js"></script>
+
+	<!-- Utilities -->
+	<script src="utils/db.js"></script>
+	<script src="utils/recorder.js"></script>
+
+	<!-- Main -->
+	<script src="sketch.js"></script>
+</head>
+
+<body>
+
+	<!-- ── Main Dashboard ─────────────────────────────── -->
+	<div id="dashboard">
+		<h2>⚡ God Mode</h2>
+
+		<div class="stat-group">
+			<div class="stat-row"><span class="lbl">Generation</span> <span id="gen-count" class="val">0</span></div>
+			<div class="stat-row"><span class="lbl">Alive</span> <span id="pop-count" class="val">—</span></div>
+			<div class="stat-row"><span class="lbl">High Score</span> <span id="high-score" class="val">0</span></div>
+			<div class="stat-row"><span class="lbl">Avg Fitness</span> <span id="avg-fitness" class="val">0</span></div>
+			<div class="stat-row"><span class="lbl">Mutation</span> <span id="mutation-rate" class="val">5%</span></div>
+			<div class="stat-row"><span class="lbl">Season</span> <span id="season-label" class="val">—</span></div>
+		</div>
+
+		<div class="slider-group">
+			<label>Speed: <span id="speed-label">1×</span></label>
+			<input type="range" id="speed-slider" min="1" max="10" value="1">
+		</div>
+
+		<div class="btn-grid">
+			<button id="save-btn" class="btn green">💾 Save</button>
+			<button id="load-btn" class="btn blue">📂 Load</button>
+			<button id="tournament-btn" class="btn purple">🏆 Tournament</button>
+			<button id="record-btn" class="btn orange">🎬 Record</button>
+			<button id="graph-btn" class="btn gray">📊 Hide Graph</button>
+			<button id="spider-btn" class="btn gray">🕷 Hide Spiders</button>
+			<button id="clear-db-btn" class="btn red-dim">🗑 Clear Saves</button>
+		</div>
+
+		<input type="file" id="load-input" accept=".json" style="display:none">
+	</div>
+
+	<!-- ── Inspector Panel ───────────────────────────── -->
+	<div id="inspector">
+		<h3>🔬 Inspector</h3>
+		<p class="tip">Click any creature</p>
+		<div class="stat-group">
+			<div class="stat-row"><span class="lbl">Type</span> <span id="insp-type" class="val">—</span></div>
+			<div class="stat-row"><span class="lbl">Score</span> <span id="insp-score" class="val">—</span></div>
+			<div class="stat-row"><span class="lbl">Energy</span> <span id="insp-energy" class="val">—</span></div>
+			<div class="stat-row"><span class="lbl">Food Eaten</span> <span id="insp-food" class="val">—</span></div>
+			<div class="stat-row"><span class="lbl">Upper Limb</span> <span id="insp-ul" class="val">—</span></div>
+			<div class="stat-row"><span class="lbl">Lower Limb</span> <span id="insp-ll" class="val">—</span></div>
+		</div>
+		<p class="tip" style="margin-top:8px">NN heatmap shown on canvas</p>
+	</div>
+
+</body>
+
+</html>

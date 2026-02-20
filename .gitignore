@@ -1,0 +1,32 @@
+# Dependencies
+node_modules/
+
+# Build / generated
+out/
+dist/
+Docs/
+
+# Test files
+*_test.js
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+
+# Saved champions (optional — remove this line if you want to commit saves)
+*.json.bak

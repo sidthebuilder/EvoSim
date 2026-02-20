@@ -1,0 +1,155 @@
+/* ── Reset ─────────────────────────────────────── */
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	overflow: hidden;
+	background: #0c0c10;
+	font-family: 'Segoe UI', sans-serif;
+}
+
+/* ── Panel base ────────────────────────────────── */
+#dashboard,
+#inspector {
+	position: absolute;
+	background: rgba(8, 8, 14, 0.82);
+	backdrop-filter: blur(16px);
+	-webkit-backdrop-filter: blur(16px);
+	border: 1px solid rgba(255, 255, 255, 0.08);
+	border-radius: 14px;
+	color: #dde;
+	padding: 16px 18px;
+}
+
+#dashboard {
+	top: 12px;
+	left: 12px;
+	width: 255px;
+}
+
+#inspector {
+	top: 12px;
+	right: 12px;
+	width: 205px;
+	display: none;
+}
+
+h2 {
+	font-size: 1rem;
+	font-weight: 600;
+	letter-spacing: .04em;
+	border-bottom: 1px solid rgba(255, 255, 255, .1);
+	padding-bottom: 9px;
+	margin-bottom: 12px;
+}
+
+h3 {
+	font-size: .9rem;
+	font-weight: 600;
+	border-bottom: 1px solid rgba(255, 255, 255, .1);
+	padding-bottom: 7px;
+	margin-bottom: 10px;
+}
+
+/* ── Stats ─────────────────────────────────────── */
+.stat-group {
+	margin-bottom: 12px;
+}
+
+.stat-row {
+	display: flex;
+	justify-content: space-between;
+	margin-bottom: 5px;
+	font-size: .8rem;
+}
+
+.lbl {
+	color: rgba(255, 255, 255, .48);
+}
+
+.val {
+	font-weight: 600;
+	color: #fff;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ── Tip ───────────────────────────────────────── */
+.tip {
+	font-size: .72rem;
+	color: rgba(255, 255, 255, .32);
+	margin-bottom: 8px;
+}
+
+/* ── Slider ────────────────────────────────────── */
+.slider-group {
+	margin-bottom: 12px;
+}
+
+.slider-group label {
+	display: block;
+	font-size: .78rem;
+	color: rgba(255, 255, 255, .5);
+	margin-bottom: 5px;
+}
+
+.slider-group input[type="range"] {
+	width: 100%;
+	accent-color: #4caf50;
+	cursor: pointer;
+}
+
+/* ── Buttons ───────────────────────────────────── */
+.btn-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 6px;
+}
+
+.btn {
+	padding: 8px 6px;
+	border: none;
+	border-radius: 7px;
+	color: #fff;
+	cursor: pointer;
+	font-size: .75rem;
+	font-family: inherit;
+	letter-spacing: .02em;
+	transition: opacity .15s, transform .1s;
+}
+
+.btn:hover {
+	opacity: .82;
+	transform: translateY(-1px);
+}
+
+.btn:active {
+	transform: translateY(0);
+}
+
+.green {
+	background: #2e7d32;
+}
+
+.blue {
+	background: #1565c0;
+}
+
+.purple {
+	background: #6a1b9a;
+}
+
+.orange {
+	background: #e65100;
+}
+
+.gray {
+	background: rgba(255, 255, 255, .12);
+}
+
+.red-dim {
+	background: rgba(180, 30, 30, .55);
+	grid-column: span 2;
+}
